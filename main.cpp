@@ -5,6 +5,7 @@
 using namespace std;
 
 int main() {
+    IntBinaryTree tree;
     ifstream input("codes.txt");
     if (!input) {
         cerr << "Could not open codes.txt.\n";
@@ -14,12 +15,15 @@ int main() {
     string code;
     int recordCount = 0;
     while (input >> code) {
+        tree.insertNode(code);
         ++recordCount;
     }
     if (!input.eof()) {
         cerr << "Error reading codes.txt.\n";
         return 1;
     }
-    cout << "Read " << recordCount << " records from codes.txt.\n";
+    cout << "Loaded " << recordCount << " records from codes.txt.\n";
+    cout << "Codes in sorted order:\n";
+    tree.displayInOrder();
     return 0;
 }
