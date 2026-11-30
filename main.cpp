@@ -50,6 +50,7 @@ void displayMenu() {
             "1. Add a record\n"
             "2. Delete a record\n"
             "3. Search records\n"
+            "4. Modify a record\n"
             "5. Display records\n"
             "0. Exit\n"
             "Choice: ";
@@ -96,6 +97,24 @@ int main() {
                 cout << "Record found.\n";
             else
                 cout << "Record not found.\n";
+        }
+        else if (choice == "4") {
+            string oldCode;
+            string newCode;
+            if (!readCode("Code to modify: ", oldCode))
+                break;
+            if (!tree.searchNode(oldCode)) {
+                cout << "Record not found.\n";
+                continue;
+            }
+            if (!readCode("New code: ", newCode))
+                break;
+            if (oldCode == newCode)
+                cout << "Code is unchanged.\n";
+            else if (tree.modify(oldCode, newCode))
+                cout << "Record modified.\n";
+            else
+                cout << "The new code already exists. Original record kept.\n";
         }
         else if (choice == "5") {
             cout << "Codes in sorted order:\n";
