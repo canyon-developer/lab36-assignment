@@ -30,6 +30,7 @@ public:
    bool insertNode(const std::string &);
    bool searchNode(const std::string &) const;
    bool remove(const std::string &);
+   bool modify(const std::string &, const std::string &);
 
    void displayInOrder() const     {  displayInOrder(root); }
    void displayPreOrder() const    {  displayPreOrder(root); }
@@ -87,6 +88,18 @@ bool IntBinaryTree::remove(const std::string &code) {
    if (!searchNode(code))
       return false;
    deleteNode(code, root);
+   return true;
+}
+
+bool IntBinaryTree::modify(const std::string &oldCode, const std::string &newCode) {
+   if (!searchNode(oldCode))
+      return false;
+   if (oldCode == newCode)
+      return true;
+   // Reinsert the replacement to preserve BST ordering.
+   if (!insertNode(newCode))
+      return false;
+   remove(oldCode);
    return true;
 }
 
