@@ -25,11 +25,35 @@ bool loadCodes(IntBinaryTree &tree) {
     return true;
 }
 
+void displayMenu() {
+    cout << "\nCode Records\n"
+            "5. Display records\n"
+            "0. Exit\n"
+            "Choice: ";
+}
+
 int main() {
     IntBinaryTree tree;
     if (!loadCodes(tree))
         return 1;
-    cout << "Codes in sorted order:\n";
-    tree.displayInOrder();
+
+    string choice;
+    while (true) {
+        displayMenu();
+        if (!getline(cin, choice)) {
+            cout << '\n';
+            break;
+        }
+
+        if (choice == "0")
+            break;
+        else if (choice == "5") {
+            cout << "Codes in sorted order:\n";
+            tree.displayInOrder();
+        }
+        else
+            cout << "Invalid choice. Try again.\n";
+    }
+    cout << "Goodbye.\n";
     return 0;
 }
