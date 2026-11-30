@@ -27,7 +27,7 @@ public:
 
    ~IntBinaryTree()    { destroySubTree(root); }
 
-   void insertNode(const std::string &);
+   bool insertNode(const std::string &);
    bool searchNode(const std::string &) const;
    void remove(const std::string &);
 
@@ -45,7 +45,10 @@ void IntBinaryTree::insert(TreeNode *&nodePtr, TreeNode *&newNode) {
       insert(nodePtr->right, newNode);
 }
 
-void IntBinaryTree::insertNode(const std::string &code) {
+bool IntBinaryTree::insertNode(const std::string &code) {
+   if (searchNode(code))
+      return false;
+
    TreeNode *newNode;
 
    newNode = new TreeNode;
@@ -53,6 +56,7 @@ void IntBinaryTree::insertNode(const std::string &code) {
    newNode->left = newNode->right = nullptr;
 
    insert(root, newNode);
+   return true;
 }
 
 void IntBinaryTree::destroySubTree(TreeNode *nodePtr) {

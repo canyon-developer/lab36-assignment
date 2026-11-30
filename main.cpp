@@ -14,8 +14,8 @@ bool loadCodes(IntBinaryTree &tree) {
     string code;
     int recordCount = 0;
     while (input >> code) {
-        tree.insertNode(code);
-        ++recordCount;
+        if (tree.insertNode(code))
+            ++recordCount;
     }
     if (!input.eof()) {
         cerr << "Error reading codes.txt.\n";
@@ -32,6 +32,7 @@ bool readCode(const string &prompt, string &code) {
 
 void displayMenu() {
     cout << "\nCode Records\n"
+            "1. Add a record\n"
             "3. Search records\n"
             "5. Display records\n"
             "0. Exit\n"
@@ -53,6 +54,15 @@ int main() {
 
         if (choice == "0")
             break;
+        else if (choice == "1") {
+            string code;
+            if (!readCode("Code to add: ", code))
+                break;
+            if (tree.insertNode(code))
+                cout << "Record added.\n";
+            else
+                cout << "That code already exists.\n";
+        }
         else if (choice == "3") {
             string code;
             if (!readCode("Code to search: ", code))
