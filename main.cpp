@@ -33,6 +33,7 @@ bool readCode(const string &prompt, string &code) {
 void displayMenu() {
     cout << "\nCode Records\n"
             "1. Add a record\n"
+            "2. Delete a record\n"
             "3. Search records\n"
             "5. Display records\n"
             "0. Exit\n"
@@ -62,6 +63,15 @@ int main() {
                 cout << "Record added.\n";
             else
                 cout << "That code already exists.\n";
+        }
+        else if (choice == "2") {
+            string code;
+            if (!readCode("Code to delete: ", code))
+                break;
+            if (tree.remove(code))
+                cout << "Record deleted.\n";
+            else
+                cout << "Record not found.\n";
         }
         else if (choice == "3") {
             string code;

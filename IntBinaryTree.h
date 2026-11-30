@@ -29,7 +29,7 @@ public:
 
    bool insertNode(const std::string &);
    bool searchNode(const std::string &) const;
-   void remove(const std::string &);
+   bool remove(const std::string &);
 
    void displayInOrder() const     {  displayInOrder(root); }
    void displayPreOrder() const    {  displayPreOrder(root); }
@@ -83,11 +83,16 @@ bool IntBinaryTree::searchNode(const std::string &code) const {
    return false;
 }
 
-void IntBinaryTree::remove(const std::string &code) {
+bool IntBinaryTree::remove(const std::string &code) {
+   if (!searchNode(code))
+      return false;
    deleteNode(code, root);
+   return true;
 }
 
 void IntBinaryTree::deleteNode(const std::string &code, TreeNode *&nodePtr) {
+   if (!nodePtr)
+      return;
    if (code < nodePtr->value)
       deleteNode(code, nodePtr->left);
    else if (code > nodePtr->value)
