@@ -1,3 +1,4 @@
+#include <cctype>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -26,8 +27,22 @@ bool loadCodes(IntBinaryTree &tree) {
 }
 
 bool readCode(const string &prompt, string &code) {
-    cout << prompt;
-    return static_cast<bool>(getline(cin, code));
+    while (true) {
+        cout << prompt;
+        if (!getline(cin, code))
+            return false;
+
+        bool valid = !code.empty();
+        for (unsigned char character : code) {
+            if (!isalnum(character)) {
+                valid = false;
+                break;
+            }
+        }
+        if (valid)
+            return true;
+        cout << "Enter a nonempty code using only letters and digits.\n";
+    }
 }
 
 void displayMenu() {
