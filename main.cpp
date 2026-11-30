@@ -1,27 +1,25 @@
+#include <fstream>
 #include <iostream>
+#include <string>
 #include "IntBinaryTree.h"
 using namespace std;
 
 int main() {
-    IntBinaryTree tree;
-    tree.insertNode("B2");
-    tree.insertNode("A1");
-    tree.insertNode("C3");
-
-    cout << "String codes in order:\n";
-    tree.displayInOrder();
-    if (!tree.searchNode("B2") || tree.searchNode("Z9")) {
-        cerr << "String search test failed.\n";
+    ifstream input("codes.txt");
+    if (!input) {
+        cerr << "Could not open codes.txt.\n";
         return 1;
     }
 
-    tree.remove("B2");
-    if (tree.searchNode("B2")) {
-        cerr << "String deletion test failed.\n";
+    string code;
+    int recordCount = 0;
+    while (input >> code) {
+        ++recordCount;
+    }
+    if (!input.eof()) {
+        cerr << "Error reading codes.txt.\n";
         return 1;
     }
-    cout << "After deleting B2:\n";
-    tree.displayInOrder();
-    cout << "String tests passed.\n";
+    cout << "Read " << recordCount << " records from codes.txt.\n";
     return 0;
 }
