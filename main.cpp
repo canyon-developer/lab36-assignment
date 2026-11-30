@@ -4,22 +4,24 @@ using namespace std;
 
 int main() {
     IntBinaryTree tree;
+    tree.insertNode("B2");
+    tree.insertNode("A1");
+    tree.insertNode("C3");
 
-    // Insert a few integers.
-    tree.insertNode(50);
-    tree.insertNode(30);
-    tree.insertNode(70);
-
-    cout << "Values in sorted order:\n";
+    cout << "String codes in order:\n";
     tree.displayInOrder();
-
-    const int target = 50;
-    if (tree.searchNode(target)) {
-        cout << target << " was found. Removing it.\n";
-        tree.remove(target);
-    } else {
-        cout << target << " was not found.\n";
+    if (!tree.searchNode("B2") || tree.searchNode("Z9")) {
+        cerr << "String search test failed.\n";
+        return 1;
     }
 
+    tree.remove("B2");
+    if (tree.searchNode("B2")) {
+        cerr << "String deletion test failed.\n";
+        return 1;
+    }
+    cout << "After deleting B2:\n";
+    tree.displayInOrder();
+    cout << "String tests passed.\n";
     return 0;
 }
