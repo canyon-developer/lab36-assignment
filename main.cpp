@@ -25,8 +25,14 @@ bool loadCodes(IntBinaryTree &tree) {
     return true;
 }
 
+bool readCode(const string &prompt, string &code) {
+    cout << prompt;
+    return static_cast<bool>(getline(cin, code));
+}
+
 void displayMenu() {
     cout << "\nCode Records\n"
+            "3. Search records\n"
             "5. Display records\n"
             "0. Exit\n"
             "Choice: ";
@@ -47,6 +53,15 @@ int main() {
 
         if (choice == "0")
             break;
+        else if (choice == "3") {
+            string code;
+            if (!readCode("Code to search: ", code))
+                break;
+            if (tree.searchNode(code))
+                cout << "Record found.\n";
+            else
+                cout << "Record not found.\n";
+        }
         else if (choice == "5") {
             cout << "Codes in sorted order:\n";
             tree.displayInOrder();
